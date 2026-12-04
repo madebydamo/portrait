@@ -76,8 +76,9 @@
               auth.enabled = false;
             }
             // lib.neo.mkContainerDefinitions {
-              # Built by this flake (nix/packages/portrait-server.nix), loaded by Neo.
-              ${name} = config.neo.core.images.${name}.ref;
+              # null: the image is built by this plugin (image.nix,
+              # neo.core.containerImages); Neo sets it on the container.
+              ${name} = null;
             }
             // lib.neo.mkServiceMeta {
               category = "Other";

@@ -211,11 +211,11 @@
         "pyproject-nix": "pyproject-nix"
       },
       "locked": {
-        "lastModified": 1796396424,
-        "narHash": "sha256-GUZOdU1njY9yrZX+hEy8KdGzJEtfluno7u2UG5s7cMo=",
+        "lastModified": 1796403684,
+        "narHash": "sha256-cQxGcvPtWQ0KBdaCbstQLJU8rl3rgKSFNGIKI7Pnrto=",
         "owner": "madebydamo",
         "repo": "neo",
-        "rev": "e5f2759b00d19d924ceac7b79dc3b306d9514839",
+        "rev": "16dd1130c3859de90b107f9b5511a11c3c9165f6",
         "type": "github"
       },
       "original": {
