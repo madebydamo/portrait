@@ -219,8 +219,6 @@
             ++ lib.neo.grafana.app.errors {
               service = name;
               containers = [name];
-              # The oneshot that loads the image into Docker.
-              units = ["${name}-image"];
             };
         };
 
@@ -229,7 +227,6 @@
             service = name;
             inherit label;
             containers = [name];
-            units = ["${name}-image"];
           }
           // {
             sandbox-firewall = {

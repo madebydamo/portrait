@@ -1,5 +1,5 @@
 # Portrait-server service options.
-{withSystem, ...}: {
+{...}: {
   neoPlugin.modules.portrait-server-option = {
     config,
     lib,
@@ -11,7 +11,6 @@
     with {inherit (lib.neo) mkOption mkEnableOption;}; let
       name = plugin.name "portrait-server";
       cfg = config.neo.services.${name};
-      image = withSystem pkgs.stdenv.hostPlatform.system ({config, ...}: config.packages.portrait-server-image);
     in {
       options.neo.services.${name} = mkOption {
         type = types.submodule {
@@ -77,9 +76,8 @@
               auth.enabled = false;
             }
             // lib.neo.mkContainerDefinitions {
-              # Built by this flake and loaded (and tagged ${name}:<hash>) by ${name}-image.service.
-              ${name} = "${name}:${builtins.unsafeDiscardStringContext image.imageTag}";
-              extraUnits = ["${name}-image"];
+              # Built by this flake (nix/packages/portrait-server.nix), loaded by Neo.
+              ${name} = config.neo.core.images.${name}.ref;
             }
             // lib.neo.mkServiceMeta {
               category = "Other";

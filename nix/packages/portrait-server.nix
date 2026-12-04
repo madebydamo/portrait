@@ -1,12 +1,13 @@
-# Portrait-server binary and its OCI image (nix2container).
-# The image tag is the image's Nix hash, so a changed image gets a new tag.
-{inputs, ...}: {
+# Portrait-server binary and its OCI image (nix2container, Neo's pin: the
+# perSystem argument from flakeModules.plugin). Neo loads the image
+# (neo.core.images, nix/services/portrait-server/default.nix).
+{...}: {
   perSystem = {
     pkgs,
-    system,
+    nix2container,
     ...
   }: let
-    n2c = inputs.nix2container.packages.${system}.nix2container;
+    n2c = nix2container;
 
     server = pkgs.rustPlatform.buildRustPackage {
       pname = "portrait-server";

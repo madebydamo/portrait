@@ -20,7 +20,7 @@
         Questions about the CV/portfolio site, whether it is up, what visitors do on it, messages from visitors not arriving on Telegram, or the command sandbox and its firewall.
 
         ## Architecture notes
-        - One container `${name}` (Rust/Rocket), image built by the plugin and loaded by the oneshot `${name}-image.service` before `docker-${name}.service`
+        - One container `${name}` (Rust/Rocket), image built by the plugin and loaded by Neo when `docker-${name}` starts
         - Listens on port ${toString cfg.port} (setting `services.${name}.port`); public at the site's subdomain with no login (`auth.enabled = false` on purpose)
         - Network: its own Docker network `app-${name}`. With `services.${name}.vpn.enabled` (default true) the container runs in gluetun's (`vpn`) network namespace, shared with every other VPN-routed app; then `docker-vpn.service` must be running for the site to work
         - Portfolio pages (`whoami`, `projects`, `contact`, …) are static files; anything else a visitor types is `POST /execute`, run by `bash -c` inside prlimit + setpriv (uid 999, no capabilities) + bwrap, 10 s wall limit
@@ -31,7 +31,7 @@
         - Metrics on port ${toString cfg.metricsPort} inside the container while monitoring collects: `portrait_exec_total`, `portrait_messages_total`, `portrait_sandbox_fw_ok`, `neo_app_feature_used_total`
 
         ## Procedures
-        1. Health: `systemctl status ${name}-image docker-${name}` (and `docker-vpn` when the VPN is on)
+        1. Health: `systemctl status docker-${name}` (and `docker-vpn` when the VPN is on)
         2. Recent problems: `docker logs ${name} --tail 200 2>&1 | grep -E '"level":"(error|critical|warning)"'`
         3. Sandbox firewall: `docker exec ${name} /usr/local/bin/apply-sandbox-fw.sh --check; echo $?` (0 = complete, 2 = only the iptables layer missing, still closed, 1 = open). Details: `docker exec ${name} nft list table inet portrait-sandbox` and `docker exec ${name} iptables -S OUTPUT | grep portrait-sandbox`
         4. Messages not arriving: `docker logs ${name} 2>&1 | grep '"event":"message'` and check the `result` (`not_configured` = token or chat ID empty, `telegram_error` = Telegram refused, see `exc`, `network_error` = no internet / VPN down)
